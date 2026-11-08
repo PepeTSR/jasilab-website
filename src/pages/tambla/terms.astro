@@ -1,0 +1,14 @@
+---
+import JasiLabLayout from "../../layouts/JasiLabLayout.astro";
+---
+
+<JasiLabLayout
+  title="Tambla Terms of Service - JasiLab"
+  description="Terms of Service for Tambla UG, the CVT rider app from Connected Verification Digital Uganda Limited.">
+  <section class="section-band max-w-3xl">
+    <h1 class="display-lg mt-2">Terms of Service</h1>
+    {/** Render the markdown file **/}
+    {import Terms from "../../docs/tambla-terms.md";}
+    <Terms />
+  </section>
+</JasiLabLayout>
