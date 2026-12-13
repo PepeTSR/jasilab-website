@@ -40,7 +40,18 @@ html.sh-dark-mode .tp .hero-card{background:var(--card)}
 .tp .chip{display:inline-flex;align-items:center;gap:8px;font-size:11.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;background:var(--peach);color:var(--o-ink);padding:6px 12px;border-radius:6px}
 html.sh-dark-mode .tp .chip{color:#fff}
 .tp .chip i{width:8px;height:8px;border-radius:50%;background:var(--o);display:inline-block}
-.tp .hero-card h1{font-size:clamp(34px,4.6vw,52px);line-height:1.05;font-weight:700;margin:18px 0 0}
+.tp .t-brand{display:flex;align-items:center;gap:14px;margin:0}
+.tp .t-brand__icon{width:60px;height:60px;border-radius:14px;flex:none}
+.tp .t-brand__text{display:flex;flex-direction:column;gap:2px}
+.tp .t-brand__name{font:700 clamp(26px,3vw,30px)/1.05 var(--font-brand);letter-spacing:-.03em;color:var(--ink-strong)}
+.tp .t-brand__tag{font-size:12.5px;font-weight:500;color:var(--mute);letter-spacing:.02em}
+.tp .home-t-brand-link{display:inline-flex;align-items:center;gap:12px;text-decoration:none;color:inherit;border-radius:12px;margin:0 0 4px}
+.tp .home-t-brand-link__icon{width:52px;height:52px;border-radius:12px;flex:none}
+.tp .home-t-brand-link__name{font:700 clamp(24px,2.8vw,28px)/1.05 var(--font-brand);letter-spacing:-.03em;color:var(--ink-strong)}
+.tp .home-t-brand-link:focus{outline:none}
+.tp .home-t-brand-link:focus-visible{outline:3px solid var(--o);outline-offset:3px}
+.tp .home-t-eyebrow{margin:0 0 10px}
+.tp .hero-card h1{font-size:clamp(34px,4.6vw,52px);line-height:1.05;font-weight:700;margin:14px 0 0}
 .tp .hero-card .lead{font-size:17.5px;margin-top:18px;color:var(--ink)}
 html.sh-dark-mode .tp .hero-card .lead{color:var(--on-dark-mute)}
 .tp .hero-cta{display:flex;flex-wrap:wrap;align-items:center;gap:14px;margin-top:26px}

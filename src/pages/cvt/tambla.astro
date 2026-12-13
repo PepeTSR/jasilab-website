@@ -28,7 +28,20 @@ if (!isProductTheme) {
     <TamblaIconSprite />
 <section class="t-hero"><div class="wrap">
   <div class="hero-card reveal">
-    <span class="chip"><i></i>Tambla · a CVT product</span>
+    <div class="t-brand" aria-label="Tambla, a CVT product">
+      <img
+        class="t-brand__icon"
+        src={cvtPublicAsset("tambla/tambla-icon.png")}
+        alt=""
+        width="60"
+        height="60"
+        decoding="async"
+      />
+      <div class="t-brand__text">
+        <span class="t-brand__name">Tambla</span>
+        <span class="t-brand__tag">A CVT product</span>
+      </div>
+    </div>
     <h1>Manage your riders. <span class="hl">Keep every one safe.</span></h1>
     <p class="lead">Tambla is more than a ride-hailing app. It is also a management and safety platform that lets boda associations, stages and SACCOs manage their riders.</p>
     <div class="hero-cta"><a class="badge-link " href={tamblaPlayUrl} target="_blank" rel="noopener" aria-label="Get Tambla on Google Play"><img src={cvtPublicAsset("tambla/google-play-badge.png")} alt="Get it on Google Play" height="56" /></a><a class="btn-outline" href="#what">See how it works ↓</a></div>
