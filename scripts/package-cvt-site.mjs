@@ -116,6 +116,15 @@ if (themeLabel === "superhuman" || themeLabel === "tesla") {
     console.error(`platform/index.html redirects — ${themeLabel} theme build misconfigured`);
     process.exit(1);
   }
+  if (!existsSync(join(out, "tambla/index.html"))) {
+    console.error(`dist-cvt missing tambla/index.html for ${themeLabel} theme`);
+    process.exit(1);
+  }
+  const tamblaHtml = readFileSync(join(out, "tambla/index.html"), "utf8");
+  if (/Redirecting to/i.test(tamblaHtml)) {
+    console.error(`tambla/index.html redirects — ${themeLabel} theme build misconfigured`);
+    process.exit(1);
+  }
 }
 
 walk(out);
