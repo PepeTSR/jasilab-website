@@ -1,0 +1,78 @@
+---
+import { isProductTheme } from "../../lib/cvt-theme";
+import { cvtPath, cvtContactEmail, cvtPublicAsset } from "../../lib/site";
+import CvtLayout from "../../layouts/CvtLayout.astro";
+import "../../styles/cvt-tambla.css";
+import TamblaIconSprite from "../../components/cvt-tambla/TamblaIconSprite.astro";
+import TamblaStory from "../../components/cvt-tambla/TamblaStory.astro";
+import {
+  tamblaPlayUrl,
+  tamblaTermsUrl,
+  tamblaPrivacyUrl,
+  tamblaWhatsAppUrl,
+} from "../../lib/cvt-tambla";
+
+if (!isProductTheme) {
+  return Astro.redirect(cvtPath());
+}
+---
+
+<CvtLayout
+  title="Tambla - CVT"
+  description="Tambla is a management and safety platform for boda boda riders and their groups. Zero commission. Available on Google Play."
+>
+  <noscript
+    ><style>.tp .story-card{opacity:1!important;transform:none!important}</style></noscript
+  >
+  <div class="tp">
+    <TamblaIconSprite />
+<section class="t-hero"><div class="wrap">
+  <div class="hero-card reveal">
+    <span class="chip"><i></i>Tambla · a CVT product</span>
+    <h1>Manage your riders. <span class="hl">Keep every one safe.</span></h1>
+    <p class="lead">Tambla is more than a ride-hailing app. It is also a management and safety platform that lets boda associations, stages and SACCOs manage their riders.</p>
+    <div class="hero-cta"><a class="badge-link " href={tamblaPlayUrl} target="_blank" rel="noopener" aria-label="Get Tambla on Google Play"><img src={cvtPublicAsset("tambla/google-play-badge.png")} alt="Get it on Google Play" height="56" /></a><a class="btn-outline" href="#what">See how it works ↓</a></div>
+    <p class="hero-meta">Zero commission · Available on Android</p>
+  </div>
+  <div class="hero-visual" aria-hidden="false">
+    <svg class="rings" viewBox="0 0 560 560" aria-hidden="true" preserveAspectRatio="xMidYMid meet">
+ <circle class="ring" cx="280" cy="280" r="250"/><circle class="ring" cx="280" cy="280" r="250"/><circle class="ring" cx="280" cy="280" r="250"/>
+ <g stroke="rgba(255,255,255,.28)" stroke-dasharray="4 6" fill="none"><path d="M280 280L96 150"/><path d="M280 280L476 196"/><path d="M280 280L440 462"/></g>
+ <circle class="node" cx="96" cy="150" r="9"/><circle class="node" cx="476" cy="196" r="9"/><circle class="node" cx="440" cy="462" r="9"/></svg><i class="glow" style="left:50%;top:50%;margin:-190px 0 0 -190px"></i>
+    <div class="phone reveal"><img src={cvtPublicAsset("tambla/screens/sos.jpg")} alt="Tambla rider screen with the SOS button (demo data)" /></div>
+    <span class="tag t1">SOS alerts your group</span><span class="tag t2">Pause or restore a rider</span><span class="tag t3">0% commission</span>
+    <p class="demo-note">App screens show demo data.</p>
+  </div>
+</div></section>
+
+<div class="stats"><div class="wrap"><div class="stats-card reveal">
+  <div class="stat"><div class="k">Android app</div><div class="v">Google Play</div><div class="s">For riders and group leaders</div></div>
+  <div class="stat"><div class="k">WhatsApp hailing</div><div class="v">Send <em>“boda”</em></div><div class="s">Passengers message CVT on WhatsApp</div></div>
+  <div class="stat"><div class="k">SOS to your group</div><div class="v">Your <em>contacts</em></div><div class="s">Your group’s saved SOS contacts are alerted</div></div>
+  <div class="stat"><div class="k">Built for groups</div><div class="v" style="font-size:clamp(20px,2vw,26px)">Associations,<br />stages and SACCOs</div><div class="s">Group leaders manage their riders</div></div>
+</div></div></div>
+
+    <TamblaStory />
+
+<section class="sec" id="faq"><div class="wrap">
+  <div class="sec-head reveal"><p class="eyebrow">FAQ</p><h2 class="display">Questions, answered</h2></div>
+  <div class="faq reveal"><details><summary>Is Tambla a ride-hailing app?</summary><p>Tambla is more than a ride-hailing app. Passengers can hail a CVT-verified rider, and it also lets groups – boda associations, stages and SACCOs – manage their riders. It has zero commission.</p></details><details><summary>Who verifies riders?</summary><p>CVT does. Once a rider is verified, their group chairman can send a request in the app and the rider accepts. Group leaders never verify riders.</p></details><details><summary>What kinds of group can use Tambla?</summary><p>A boda association, a stage or a SACCO. Leaders of any of these can see their members, and pause or restore a rider.</p></details><details><summary>What does it cost?</summary><p>Any costs are explained when you register, under <a href={tamblaTermsUrl} target="_blank" rel="noopener">Tambla’s terms</a>.</p></details><details><summary>What happens when a rider presses SOS?</summary><p>The rider holds the SOS button and Tambla alerts the SOS contacts their group has saved, with a Navigate link. Tambla doesn’t call the police for you. In an emergency, call the police on 999.</p></details><details><summary>Which phones can use the Tambla app?</summary><p>Tambla is available on Android. Passengers don’t need the app: they use WhatsApp.</p></details><details><summary>Do passengers get an SOS button?</summary><p>No. SOS is a rider feature. Passengers use WhatsApp to hail.</p></details><details><summary>Do passengers need to install the app?</summary><p>No. Passengers send “boda” on WhatsApp to CVT’s official number, +256 795 990 923. Only riders and group leaders use the Tambla app.</p></details><details><summary>Someone asked for my sign-in code. What do I do?</summary><p>Never share it. Tambla signs you in with a WhatsApp code, and CVT will never ask for it. Report it to <a href={`mailto:${cvtContactEmail}`}>ops@cvt.ug</a>.</p></details></div>
+</div></section>
+
+<section class="sec soft" id="apply"><div class="wrap">
+  <div class="apply reveal"><div><span class="soon">Coming soon</span><h3>Apply for Tambla online</h3><p>Soon you’ll be able to apply on this website: enter your National ID details, upload the front and back of your ID, and submit it for CVT to verify. Until then, download the app to register.</p></div>
+  <div style="display:grid;gap:10px;justify-items:start"><span class="btn-disabled" aria-disabled="true">Apply online – not yet available</span><a class="note" href={`mailto:${cvtContactEmail}`}>Questions? ops@cvt.ug</a></div></div>
+</div></section>
+  </div>
+
+  <script>
+(function(){
+  var root=document.documentElement;
+  var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(reduce||!('IntersectionObserver' in window)) return;
+  root.classList.add('rv');
+  var io=new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target);} }); },{threshold:.12});
+  document.querySelectorAll('.tp .reveal').forEach(function(n){ io.observe(n); });
+})();
+  </script>
+</CvtLayout>
