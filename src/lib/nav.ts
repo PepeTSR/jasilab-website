@@ -107,8 +107,8 @@ export const cvtConcepts = [
 ] as const;
 
 export { cvtAppUrl };
-export const cvtWhatsAppPhone = "+256 792 497830";
-export const cvtWhatsAppUrl = "https://wa.me/256792497830";
+export const cvtWhatsAppPhone = "+256 795 990923";
+export const cvtWhatsAppUrl = "https://wa.me/256795990923";
 
 /** Public apply landing page on the Next.js app (www.cvt.co.ug). */
 export const cvtApplyUrl = `${cvtPublicAppUrl}/en/apply`;

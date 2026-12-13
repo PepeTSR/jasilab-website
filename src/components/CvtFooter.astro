@@ -1,8 +1,22 @@
 ---
-import { cvtAppHostname, cvtAppUrl, cvtWhatsAppUrl, getCvtFooterNav, getCvtNav, getCvtPrimaryCta } from "../lib/nav";
+import {
+  cvtAppHostname,
+  cvtAppUrl,
+  cvtWhatsAppPhone,
+  cvtWhatsAppUrl,
+  getCvtFooterNav,
+  getCvtNav,
+  getCvtPrimaryCta,
+} from "../lib/nav";
 import { cvtContactEmail, cvtMarketingUrl, isCvtRootSite, jasilabUrl } from "../lib/site";
 import { cvtPlatformTagline } from "../lib/cvt-narrative";
 import { isProductTheme, isSuperhumanTheme } from "../lib/cvt-theme";
+import { activeCvtSeason, isCvtSeasonActive } from "../lib/cvt-season";
+import { getSeasonFooterLine } from "../lib/cvt-season-copy";
+import SeasonalFooterMotif from "./cvt-season/SeasonalFooterMotif.astro";
+import SeasonalDecorToggle from "./cvt-season/SeasonalDecorToggle.astro";
+
+const seasonFooterLine = getSeasonFooterLine(activeCvtSeason);
 
 const nav = getCvtNav(Astro.url.pathname).filter((item) => item.label !== "Home");
 const platformLinks = nav.slice(0, 4);
@@ -54,6 +68,7 @@ const footerNav = getCvtFooterNav();
  <a href={cvtWhatsAppUrl} class="text-body hover:text-primary-soft" target="_blank" rel="noopener">
  WhatsApp lookup ↗
  </a>
+ <span class="block text-mute">{cvtWhatsAppPhone}</span>
  </li>
  </ul>
  </div>
@@ -139,6 +154,11 @@ const footerNav = getCvtFooterNav();
  </div>
  )}
 
+ {isSuperhumanTheme && isCvtSeasonActive && activeCvtSeason === "starlit" && <SeasonalFooterMotif />}
+ {isSuperhumanTheme && seasonFooterLine && (
+ <p class="cvt-season-footer text-center">{seasonFooterLine}</p>
+ )}
+ {isSuperhumanTheme && isCvtSeasonActive && <SeasonalDecorToggle />}
  <div class="mt-10 border-t border-hairline pt-6 text-center text-xs text-mute">
  {isCvtRootSite ? (
  <p>© {new Date().getFullYear()} CVT · Created by <a href={jasilabUrl} class="text-body hover:text-primary-soft">JasiLab</a></p>

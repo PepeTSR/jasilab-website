@@ -1,0 +1,318 @@
+/* Christmas concept — scoped to .theme-superhuman--season-christmas */
+
+.theme-superhuman.theme-superhuman--season-christmas {
+ --color-canvas-soft: #faf7f2;
+ --color-hairline: #ebe4d8;
+ --sh-season-warm: #c9954e;
+ --sh-season-warm-deep: #a67c3d;
+ --sh-season-warm-soft: rgba(201, 149, 78, 0.45);
+ --cvt-season-notice-h: 3.5rem;
+}
+
+/* Home hero overlap: keep notice visible below transparent nav */
+.theme-superhuman--season-christmas:not(.theme-superhuman--subpage) > main {
+ margin-top: calc(-1 * var(--sh-header-h) + var(--cvt-season-notice-h));
+}
+
+.theme-superhuman--season-christmas .nav-bar--season {
+ border-bottom: none;
+}
+
+.theme-superhuman--season-christmas .nav-bar--season .sh-header-bar {
+ border-bottom: 2px solid rgba(201, 149, 78, 0.55);
+}
+
+.theme-superhuman--season-christmas .cvt-season-notice {
+ background: linear-gradient(
+  92deg,
+  #f8ead8 0%,
+  #f3e2cb 42%,
+  #ebe0f5 100%
+ );
+ border-bottom: 2px solid var(--sh-season-warm);
+ color: #2a241c;
+ box-shadow: 0 4px 24px rgba(27, 25, 56, 0.12);
+}
+
+.theme-superhuman--season-christmas .cvt-season-notice__inner {
+ max-width: 72rem;
+ margin-inline: auto;
+ padding: 0.65rem 1rem;
+ display: flex;
+ flex-wrap: wrap;
+ align-items: center;
+ gap: 0.5rem 1rem;
+ font-size: 0.875rem;
+ line-height: 1.45;
+}
+
+@media (min-width: 640px) {
+ .theme-superhuman--season-christmas .cvt-season-notice__inner {
+  padding-inline: 2rem;
+ }
+}
+
+.theme-superhuman--season-christmas .cvt-season-notice__kicker {
+ font-weight: 600;
+ font-variation-settings: "wght" 600;
+ color: var(--color-primary-soft);
+ letter-spacing: 0.02em;
+}
+
+.theme-superhuman--season-christmas .cvt-season-notice__body {
+ flex: 1 1 12rem;
+ color: var(--color-body);
+}
+
+.theme-superhuman--season-christmas .cvt-season-notice__cta {
+ font-weight: 600;
+ font-variation-settings: "wght" 600;
+ color: var(--sh-teal-mid);
+ text-decoration: underline;
+ text-underline-offset: 3px;
+ white-space: nowrap;
+}
+
+.theme-superhuman--season-christmas .cvt-season-notice__cta:hover {
+ color: var(--sh-teal-deep);
+}
+
+.theme-superhuman--season-christmas .sh-scroll__backdrop {
+ background:
+  radial-gradient(ellipse 55% 45% at 12% 18%, var(--sh-season-warm-soft) 0%, transparent 58%),
+  radial-gradient(ellipse 70% 55% at 88% 22%, rgba(201, 149, 78, 0.28) 0%, transparent 55%),
+  radial-gradient(ellipse 80% 60% at 75% 35%, rgba(201, 180, 250, 0.5) 0%, transparent 55%),
+  radial-gradient(ellipse 60% 50% at 60% 80%, rgba(100, 140, 220, 0.22) 0%, transparent 50%),
+  linear-gradient(135deg, #120f1a 0%, #1b1938 38%, #2d2640 100%);
+}
+
+.theme-superhuman--season-christmas .sh-scroll__pin::after {
+ content: "";
+ position: absolute;
+ inset: 0;
+ pointer-events: none;
+ background: radial-gradient(circle at 50% 0%, rgba(201, 149, 78, 0.14), transparent 42%);
+ z-index: 1;
+}
+
+.theme-superhuman--season-christmas .sh-hero__eyebrow--season {
+ color: rgba(255, 255, 255, 0.92);
+}
+
+.theme-superhuman--season-christmas .sh-hero__eyebrow--season::before {
+ content: "✦ ";
+ opacity: 0.85;
+ color: var(--sh-season-warm);
+}
+
+.theme-superhuman--season-christmas .cvt-season-callout {
+ margin-top: -1px;
+ border-block: 1px solid var(--color-hairline);
+ background: linear-gradient(180deg, #fffdfb 0%, var(--color-canvas-soft) 100%);
+}
+
+.theme-superhuman--season-christmas .cvt-season-callout__inner {
+ max-width: 72rem;
+ margin-inline: auto;
+ padding: 2.5rem 1rem;
+ display: grid;
+ gap: 0.75rem;
+}
+
+@media (min-width: 640px) {
+ .theme-superhuman--season-christmas .cvt-season-callout__inner {
+  padding-inline: 2rem;
+  grid-template-columns: 1fr 1.4fr;
+  align-items: baseline;
+  gap: 2rem;
+ }
+}
+
+.theme-superhuman--season-christmas .cvt-season-callout__title {
+ font-size: 1.25rem;
+ font-weight: 540;
+ color: var(--color-ink-strong);
+}
+
+.theme-superhuman--season-christmas .cvt-season-callout__body {
+ font-size: 1rem;
+ color: var(--color-mute);
+ max-width: 42rem;
+}
+
+.theme-superhuman--season-christmas .cvt-season-footer {
+ margin-top: 0.5rem;
+ font-size: 0.8125rem;
+ color: var(--color-mute);
+}
+
+.theme-superhuman--season-christmas .pill-tag-live {
+ border-color: rgba(212, 165, 116, 0.45);
+}
+
+html.sh-dark-mode .theme-superhuman--season-christmas .cvt-season-notice {
+ background: linear-gradient(
+  90deg,
+  rgba(212, 165, 116, 0.12) 0%,
+  rgba(42, 39, 72, 0.9) 100%
+ );
+ border-color: #2e2a3d;
+}
+
+html.sh-dark-mode .theme-superhuman--season-christmas .cvt-season-callout {
+ background: linear-gradient(180deg, #12101a 0%, #0f0e14 100%);
+ border-color: #2e2a3d;
+}
+
+/* —— Hero illustration (bells + sleigh) —— */
+.theme-superhuman--season-christmas .cvt-season-art {
+ position: absolute;
+ inset: 0;
+ z-index: 1;
+ pointer-events: none;
+ overflow: hidden;
+}
+
+.theme-superhuman--season-christmas .cvt-season-art__sleigh {
+ position: absolute;
+ right: 2%;
+ top: 14%;
+ width: min(42vw, 340px);
+ height: auto;
+ opacity: 0.92;
+ filter: drop-shadow(0 12px 28px rgba(0, 0, 0, 0.35));
+}
+
+.theme-superhuman--season-christmas .cvt-season-art__bells {
+ position: absolute;
+ width: auto;
+ filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.25));
+}
+
+.theme-superhuman--season-christmas .cvt-season-art__bells--a {
+ left: 4%;
+ top: 18%;
+ height: 88px;
+}
+
+.theme-superhuman--season-christmas .cvt-season-art__bells--b {
+ left: 11%;
+ top: 26%;
+ height: 72px;
+ opacity: 0.88;
+}
+
+.theme-superhuman--season-christmas .cvt-season-art__bells--c {
+ right: 38%;
+ top: 12%;
+ height: 56px;
+ opacity: 0.75;
+}
+
+@media (max-width: 1023px) {
+ .theme-superhuman--season-christmas .cvt-season-art__sleigh {
+  width: min(52vw, 280px);
+  top: 20%;
+  opacity: 0.75;
+ }
+
+ .theme-superhuman--season-christmas .cvt-season-art__bells--c {
+  display: none;
+ }
+}
+
+@media (max-width: 639px) {
+ .theme-superhuman--season-christmas .cvt-season-art__sleigh {
+  right: -8%;
+  width: 70vw;
+  opacity: 0.55;
+ }
+
+ .theme-superhuman--season-christmas .cvt-season-art__bells--a {
+  height: 64px;
+  top: 22%;
+ }
+
+ .theme-superhuman--season-christmas .cvt-season-art__bells--b {
+  display: none;
+ }
+}
+
+@keyframes cvt-bell-sway {
+ 0%,
+ 100% {
+  transform: rotate(-6deg);
+ }
+ 50% {
+  transform: rotate(7deg);
+ }
+}
+
+@keyframes cvt-bell-swing {
+ 0%,
+ 100% {
+  transform: rotate(4deg);
+ }
+ 50% {
+  transform: rotate(-5deg);
+ }
+}
+
+@keyframes cvt-sleigh-drift {
+ 0%,
+ 100% {
+  transform: translate3d(0, 0, 0);
+ }
+ 50% {
+  transform: translate3d(6px, -4px, 0);
+ }
+}
+
+@keyframes cvt-clapper {
+ 0%,
+ 100% {
+  transform: translateX(-1px);
+ }
+ 50% {
+  transform: translateX(2px);
+ }
+}
+
+.theme-superhuman--season-christmas .cvt-season-art__bell-sway {
+ transform-origin: 50% 8%;
+ animation: cvt-bell-sway 2.8s ease-in-out infinite;
+}
+
+.theme-superhuman--season-christmas .cvt-season-art__bell-sway--delay {
+ animation-delay: 0.45s;
+}
+
+.theme-superhuman--season-christmas .cvt-season-art__bell-swing {
+ transform-origin: 50% 10%;
+ animation: cvt-bell-swing 3.2s ease-in-out infinite;
+}
+
+.theme-superhuman--season-christmas .cvt-season-art__sleigh-motion {
+ animation: cvt-sleigh-drift 5.5s ease-in-out infinite;
+}
+
+.theme-superhuman--season-christmas .cvt-season-art__clapper {
+ transform-origin: center;
+ animation: cvt-clapper 2.8s ease-in-out infinite;
+}
+
+.theme-superhuman--season-christmas .cvt-season-notice__bells {
+ flex-shrink: 0;
+ width: 1.35rem;
+ height: auto;
+ filter: drop-shadow(0 1px 2px rgba(122, 85, 32, 0.35));
+}
+
+@media (prefers-reduced-motion: reduce) {
+ .theme-superhuman--season-christmas .cvt-season-art__bell-sway,
+ .theme-superhuman--season-christmas .cvt-season-art__bell-swing,
+ .theme-superhuman--season-christmas .cvt-season-art__sleigh-motion,
+ .theme-superhuman--season-christmas .cvt-season-art__clapper {
+  animation: none !important;
+ }
+}

@@ -25,9 +25,11 @@ const env = {
   NODE_ENV: "production",
 };
 if (theme) env.PUBLIC_CVT_THEME = theme;
+if (process.env.PUBLIC_CVT_SEASON) env.PUBLIC_CVT_SEASON = process.env.PUBLIC_CVT_SEASON;
 
 const label = theme || "default";
-console.log(`Building cvt.co.ug (theme: ${label})…`);
+const seasonNote = env.PUBLIC_CVT_SEASON ? `, season: ${env.PUBLIC_CVT_SEASON}` : "";
+console.log(`Building cvt.co.ug (theme: ${label}${seasonNote})…`);
 
 const build = spawnSync("npx", ["astro", "build"], { cwd: root, env, stdio: "inherit" });
 if (build.status !== 0) process.exit(build.status ?? 1);

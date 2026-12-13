@@ -8,10 +8,20 @@ import ShTealCta from "../components/cvt-shell/ShTealCta.astro";
 import CvtAnalytics from "../components/cvt-analytics/CvtAnalytics.astro";
 import { cvtHomeHref, isCvtRootSite } from "../lib/site";
 import { isSuperhumanTheme, isTeslaTheme, isProductTheme } from "../lib/cvt-theme";
+import { activeCvtSeason, cvtSeasonLayoutClass, isCvtSeasonActive } from "../lib/cvt-season";
 import { isPartnersPath } from "../lib/nav";
 
 if (isSuperhumanTheme) {
   await import("../styles/cvt-superhuman.css");
+  if (isCvtSeasonActive) {
+    await import("../styles/cvt-season-shared.css");
+  }
+  if (activeCvtSeason === "christmas") {
+    await import("../styles/cvt-season-christmas.css");
+  }
+  if (activeCvtSeason === "starlit") {
+    await import("../styles/cvt-season-starlit.css");
+  }
 }
 if (isTeslaTheme) {
   await import("../styles/cvt-tesla.css");
@@ -43,9 +53,11 @@ const onPartners = isPartnersPath(current);
   superhumanDarkMode={isSuperhumanTheme}
 >
   <div
+    id="cvt-site-shell"
     class:list={[
       "flex min-h-screen flex-col bg-canvas",
       isSuperhumanTheme && "theme-superhuman",
+      isSuperhumanTheme && isCvtSeasonActive && cvtSeasonLayoutClass(),
       isSuperhumanTheme && !isHome && "theme-superhuman--subpage",
       isTeslaTheme && "theme-tesla",
       isTeslaTheme && !isHome && "theme-tesla--subpage",
@@ -55,7 +67,7 @@ const onPartners = isPartnersPath(current);
     <main class:list={["flex-1", isCvtRootSite && !isTeslaTheme && "pb-20 sm:pb-0"]}>
       <slot />
       {isSuperhumanTheme && !isHome && (
-        <ShTealCta whatsappQrInline={onPartners} />
+        <ShTealCta showWhatsAppBeside={onPartners} />
       )}
       {isTeslaTheme && !isHome && (
         closingCta === "enterprise" ? (

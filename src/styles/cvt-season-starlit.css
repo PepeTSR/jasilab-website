@@ -1,0 +1,205 @@
+/* Starlit season — concept B (cvt.co.ug) */
+
+.theme-superhuman.theme-superhuman--season-starlit {
+ --color-canvas-soft: #f6f4f8;
+ --sh-season-warm: #d4a574;
+ --sh-season-glow: rgba(201, 180, 250, 0.35);
+ --cvt-season-notice-h: 3.5rem;
+}
+
+.theme-superhuman--season-starlit:not(.theme-superhuman--subpage) > main {
+ margin-top: calc(-1 * var(--sh-header-h) + var(--cvt-season-notice-h));
+}
+
+.theme-superhuman--season-starlit .nav-bar--season .sh-header-bar {
+ border-bottom: 1px solid rgba(212, 165, 116, 0.35);
+}
+
+.theme-superhuman--season-starlit .cvt-season-notice__inner {
+ max-width: 72rem;
+ margin-inline: auto;
+ padding: 0.65rem 1rem;
+ display: flex;
+ flex-wrap: wrap;
+ align-items: center;
+ gap: 0.5rem 1rem;
+ font-size: 0.875rem;
+ line-height: 1.45;
+}
+
+@media (min-width: 640px) {
+ .theme-superhuman--season-starlit .cvt-season-notice__inner {
+  padding-inline: 2rem;
+ }
+}
+
+.theme-superhuman--season-starlit .cvt-season-notice__body {
+ flex: 1 1 12rem;
+}
+
+.theme-superhuman--season-starlit .cvt-season-notice__cta {
+ font-weight: 600;
+ font-variation-settings: "wght" 600;
+ text-decoration: underline;
+ text-underline-offset: 3px;
+ white-space: nowrap;
+}
+
+.theme-superhuman--season-starlit .cvt-season-notice {
+ background: rgba(14, 12, 31, 0.88);
+ backdrop-filter: blur(12px);
+ -webkit-backdrop-filter: blur(12px);
+ border-bottom: 1px solid rgba(212, 165, 116, 0.45);
+ color: #f5f0e8;
+ box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+}
+
+.theme-superhuman--season-starlit .cvt-season-notice__kicker {
+ color: #e8c98a;
+ letter-spacing: 0.06em;
+ text-transform: uppercase;
+ font-size: 0.75rem;
+}
+
+.theme-superhuman--season-starlit .cvt-season-notice__body {
+ color: #d8d4e8;
+}
+
+.theme-superhuman--season-starlit .cvt-season-notice__cta {
+ color: #7ee0d0;
+ text-decoration-color: rgba(126, 224, 208, 0.5);
+}
+
+.theme-superhuman--season-starlit .cvt-season-notice__cta:hover {
+ color: #aaf5e8;
+}
+
+.theme-superhuman--season-starlit .sh-scroll__backdrop {
+ background:
+  radial-gradient(ellipse 90% 70% at 50% 100%, rgba(14, 48, 48, 0.55) 0%, transparent 55%),
+  radial-gradient(ellipse 60% 45% at 85% 15%, rgba(201, 149, 78, 0.2) 0%, transparent 50%),
+  radial-gradient(ellipse 70% 55% at 20% 20%, var(--sh-season-glow) 0%, transparent 52%),
+  linear-gradient(160deg, #08070f 0%, #12102a 35%, #1b1938 70%, #252245 100%);
+}
+
+.theme-superhuman--season-starlit .sh-hero__eyebrow--season {
+ color: #e8c98a;
+ letter-spacing: 0.04em;
+}
+
+.theme-superhuman--season-starlit .cvt-starlit-art {
+ position: absolute;
+ inset: 0;
+ z-index: 1;
+ pointer-events: none;
+ overflow: hidden;
+}
+
+.theme-superhuman--season-starlit .cvt-starlit-art__sky {
+ position: absolute;
+ inset: 0;
+ width: 100%;
+ height: 48%;
+ top: 0;
+ opacity: 0.55;
+}
+
+.theme-superhuman--season-starlit .cvt-starlit-art__star {
+ animation: cvt-starlit-twinkle 5.5s ease-in-out infinite;
+ animation-delay: var(--star-delay, 0s);
+}
+
+@keyframes cvt-starlit-twinkle {
+ 0%,
+ 100% {
+  opacity: 0.5;
+  transform: scale(1);
+ }
+ 50% {
+  opacity: 0.85;
+  transform: scale(1.03);
+ }
+}
+
+/* Footer motif + user toggle */
+.theme-superhuman--season-starlit .cvt-season-motif {
+ display: flex;
+ justify-content: center;
+ margin-top: 1.5rem;
+ opacity: 0.9;
+}
+
+.theme-superhuman--season-starlit .cvt-season-motif__svg {
+ width: min(10rem, 40vw);
+ height: auto;
+}
+
+.theme-superhuman--season-starlit .cvt-season-decor-toggle-wrap {
+ margin-top: 0.75rem;
+ text-align: center;
+}
+
+.theme-superhuman--season-starlit .cvt-season-decor-toggle {
+ font-size: 0.75rem;
+ color: var(--color-mute);
+ text-decoration: underline;
+ text-underline-offset: 3px;
+ background: none;
+ border: none;
+ cursor: pointer;
+ padding: 0.25rem 0.5rem;
+}
+
+.theme-superhuman--season-starlit .cvt-season-decor-toggle:hover {
+ color: var(--color-body);
+}
+
+
+.theme-superhuman--season-starlit .cvt-season-callout {
+ background: linear-gradient(180deg, #1b1938 0%, #12101f 100%);
+ border-block: 1px solid rgba(212, 165, 116, 0.25);
+}
+
+.theme-superhuman--season-starlit .cvt-season-callout__inner {
+ max-width: 72rem;
+ margin-inline: auto;
+ padding: 2.5rem 1rem;
+ display: grid;
+ gap: 0.75rem;
+}
+
+@media (min-width: 640px) {
+ .theme-superhuman--season-starlit .cvt-season-callout__inner {
+  padding-inline: 2rem;
+  grid-template-columns: 1fr 1.4fr;
+  align-items: baseline;
+  gap: 2rem;
+ }
+}
+
+.theme-superhuman--season-starlit .cvt-season-callout__title {
+ color: #f5f0e8;
+}
+
+.theme-superhuman--season-starlit .cvt-season-callout__body {
+ color: #bcbac9;
+}
+
+.theme-superhuman--season-starlit .cvt-season-footer {
+ color: #9a96a8;
+}
+
+.theme-superhuman--season-starlit .pill-tag-live {
+ border-color: rgba(212, 165, 116, 0.35);
+}
+
+html.sh-dark-mode .theme-superhuman--season-starlit .cvt-season-callout {
+ background: linear-gradient(180deg, #0e0c18 0%, #08070f 100%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+ .theme-superhuman--season-starlit .cvt-starlit-art__star {
+  animation: none !important;
+  opacity: 0.85 !important;
+ }
+}

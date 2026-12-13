@@ -1,0 +1,30 @@
+/* Shared seasonal UX — any PUBLIC_CVT_SEASON on cvt.co.ug */
+
+.cvt-season-decor-off .cvt-starlit-art,
+.cvt-season-decor-off .cvt-season-art,
+.cvt-season-decor-off .cvt-season-callout,
+.cvt-season-decor-off .cvt-season-footer,
+.cvt-season-decor-off .cvt-season-motif,
+.cvt-season-decor-off .cvt-season-notice {
+ display: none;
+}
+
+.cvt-season-decor-off .nav-bar--season .sh-header-bar {
+ border-bottom-color: transparent !important;
+}
+
+.cvt-season-decor-off.theme-superhuman--season-starlit:not(.theme-superhuman--subpage) > main,
+.cvt-season-decor-off.theme-superhuman--season-christmas:not(.theme-superhuman--subpage) > main {
+ margin-top: calc(-1 * var(--sh-header-h));
+}
+
+.cvt-season-decor-off .sh-scroll__backdrop {
+ background:
+  radial-gradient(ellipse 80% 60% at 75% 35%, rgba(201, 180, 250, 0.55) 0%, transparent 55%),
+  radial-gradient(ellipse 60% 50% at 60% 80%, rgba(100, 140, 220, 0.25) 0%, transparent 50%),
+  linear-gradient(135deg, #0e0c1f 0%, #1b1938 45%, #2a2748 100%) !important;
+}
+
+.cvt-season-decor-off .sh-scroll__pin::after {
+ display: none !important;
+}

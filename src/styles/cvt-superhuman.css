@@ -21,10 +21,17 @@
  --font-sans: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
  --radius-sm: 6px;
  --radius-md: 8px;
+ --sh-header-h: 3.75rem;
 
  color: var(--color-ink);
  background-color: var(--color-canvas);
  font-variation-settings: "wght" 460;
+}
+
+@media (max-width: 639px) {
+ .theme-superhuman {
+  --sh-header-h: 6.25rem;
+ }
 }
 
 .theme-superhuman h1,
@@ -79,15 +86,24 @@
  text-underline-offset: 2px;
 }
 
+/* Float over the page — no hard band between header and body */
 .theme-superhuman .nav-bar {
- border-bottom: 1px solid #3f3a52;
- background: #1b1938;
- backdrop-filter: none;
+ border-bottom: 1px solid transparent;
+ background: transparent;
+ backdrop-filter: blur(14px);
+ -webkit-backdrop-filter: blur(14px);
+}
+
+/* Home: pull hero under the sticky nav so dark backdrop shows through */
+.theme-superhuman:not(.theme-superhuman--subpage) > main {
+ margin-top: calc(-1 * var(--sh-header-h));
 }
 
 .theme-superhuman .nav-bar--light {
- background: #ffffff;
- border-bottom: 1px solid #e8e4dd;
+ background: rgba(255, 255, 255, 0.72);
+ border-bottom: 1px solid transparent;
+ backdrop-filter: blur(16px);
+ -webkit-backdrop-filter: blur(16px);
 }
 
 .theme-superhuman .nav-bar .nav-link,
@@ -217,13 +233,21 @@
 .sh-scroll__panels {
  position: relative;
  min-height: 420px;
- padding: 5.5rem 1.5rem 4rem;
+ /* Match header gutter: px-4 / sm:px-8 inside max-w-6xl */
+ padding: 5.5rem 1rem 4rem;
+}
+
+@media (min-width: 640px) {
+ .sh-scroll__panels {
+  padding-inline: 2rem;
+ }
 }
 
 @media (min-width: 1024px) {
  .sh-scroll__panels {
- padding: 6rem 2rem 4rem 4rem;
- max-width: 36rem;
+  /* Same left edge as logo: (100vw - 72rem) / 2 + 2rem */
+  padding: 6rem 2rem 4rem max(2rem, calc((100vw - 72rem) / 2 + 2rem));
+  max-width: none;
  }
 }
 
@@ -468,10 +492,12 @@
  color: #bcbac9;
 }
 
-/* Nav switches to light after scroll hero completes */
+/* Nav frosts lightly after scroll hero — still no hard seam */
 .theme-superhuman.sh-past-hero .nav-bar {
- background: #ffffff;
- border-bottom: 1px solid #e8e4dd;
+ background: rgba(255, 255, 255, 0.72);
+ border-bottom: 1px solid transparent;
+ backdrop-filter: blur(16px);
+ -webkit-backdrop-filter: blur(16px);
 }
 
 .theme-superhuman.sh-past-hero .nav-bar .nav-link,
@@ -1511,11 +1537,17 @@ html.sh-dark-mode .theme-superhuman footer {
  color: #8b8798;
 }
 
-html.sh-dark-mode .theme-superhuman .nav-bar,
+html.sh-dark-mode .theme-superhuman .nav-bar {
+ background: transparent;
+ border-bottom-color: transparent;
+}
+
 html.sh-dark-mode .theme-superhuman .nav-bar--light,
 html.sh-dark-mode .theme-superhuman.sh-past-hero .nav-bar {
- background: #1b1938;
- border-bottom-color: #3f3a52;
+ background: rgba(27, 25, 56, 0.72);
+ border-bottom-color: transparent;
+ backdrop-filter: blur(16px);
+ -webkit-backdrop-filter: blur(16px);
 }
 
 html.sh-dark-mode .theme-superhuman .nav-bar .nav-link,

@@ -1,0 +1,17 @@
+---
+import { activeCvtSeason } from "../../lib/cvt-season";
+import { getSeasonHomeCallout } from "../../lib/cvt-season-copy";
+
+const callout = getSeasonHomeCallout(activeCvtSeason);
+---
+
+{
+  callout && (
+    <section class="cvt-season-callout" aria-label="Holiday travel reminder">
+      <div class="cvt-season-callout__inner">
+        <h2 class="cvt-season-callout__title">{callout.title}</h2>
+        <p class="cvt-season-callout__body">{callout.body}</p>
+      </div>
+    </section>
+  )
+}

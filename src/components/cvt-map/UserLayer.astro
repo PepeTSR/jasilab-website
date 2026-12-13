@@ -1,5 +1,6 @@
 ---
 import { cvtPath } from "../../lib/site";
+import { cvtWhatsAppUrl } from "../../lib/nav";
 import MapNode from "./MapNode.astro";
 import { cvtPilotLabel } from "../../lib/cvt-narrative";
 ---
@@ -17,7 +18,7 @@ import { cvtPilotLabel } from "../../lib/cvt-narrative";
  </div>
  <div class="map-connector map-connector-down mx-auto h-8 w-px" aria-hidden="true"></div>
  <div class="grid gap-4 sm:grid-cols-3 sm:gap-6">
-      <MapNode label="WhatsApp" sub="Lookup" href="https://wa.me/256792497830" />
+      <MapNode label="WhatsApp" sub="Lookup" href={cvtWhatsAppUrl} />
  <MapNode label="Passport" sub="& Profile" href={cvtPath("concepts/trust-passport")} />
  <MapNode label="Reports" sub="& Feedback" href={cvtPath("guides/moderation-framework")} />
  </div>

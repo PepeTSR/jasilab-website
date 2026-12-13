@@ -1,0 +1,53 @@
+---
+import { isCvtSeasonActive } from "../../lib/cvt-season";
+
+const storageKey = "cvt-season-decor-off";
+---
+
+{
+  isCvtSeasonActive && (
+    <p class="cvt-season-decor-toggle-wrap">
+      <button
+        type="button"
+        class="cvt-season-decor-toggle"
+        data-cvt-season-toggle
+        data-storage-key={storageKey}
+        aria-pressed="false"
+      >
+        Plain site styling
+      </button>
+    </p>
+  )
+}
+
+<script is:inline define:vars={{ storageKey }}>
+  (function () {
+    const key = storageKey;
+    const shell = document.getElementById("cvt-site-shell");
+    const btn = document.querySelector("[data-cvt-season-toggle]");
+    if (!shell || !btn) return;
+
+    function apply(off) {
+      shell.classList.toggle("cvt-season-decor-off", off);
+      btn.setAttribute("aria-pressed", off ? "true" : "false");
+      btn.textContent = off ? "Show seasonal styling" : "Plain site styling";
+    }
+
+    try {
+      apply(localStorage.getItem(key) === "1");
+    } catch {
+      apply(false);
+    }
+
+    btn.addEventListener("click", function () {
+      const next = !shell.classList.contains("cvt-season-decor-off");
+      try {
+        if (next) localStorage.setItem(key, "1");
+        else localStorage.removeItem(key);
+      } catch {
+        /* ignore */
+      }
+      apply(next);
+    });
+  })();
+</script>

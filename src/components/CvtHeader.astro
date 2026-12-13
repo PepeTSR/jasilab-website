@@ -2,7 +2,9 @@
 import { cvtAppUrl, getCvtHeaderCta, getCvtNav, type CvtNavItem } from "../lib/nav";
 import { cvtHomeHref, cvtPublicAsset, isActiveCvtNav, isCvtRootSite } from "../lib/site";
 import { isSuperhumanTheme, isTeslaTheme, isProductTheme } from "../lib/cvt-theme";
+import { isCvtSeasonActive } from "../lib/cvt-season";
 import ShDarkModeToggle from "./cvt-shell/ShDarkModeToggle.astro";
+import SeasonalNotice from "./cvt-season/SeasonalNotice.astro";
 
 const current = Astro.url.pathname;
 const cvtNav = getCvtNav(current);
@@ -39,6 +41,7 @@ function ctaLinkProps(cta: { href: string; external?: boolean }) {
     "nav-bar sticky top-0 z-50",
     isSuperhumanTheme && (lightNav ? "nav-bar--light" : "nav-bar--dark"),
     heroNav && "nav-bar--hero",
+    isSuperhumanTheme && isCvtSeasonActive && "nav-bar--season",
   ]}
 >
   <div
@@ -55,8 +58,8 @@ function ctaLinkProps(cta: { href: string; external?: boolean }) {
           <img
             src={logoWhite}
             alt="CVT"
-            class:list={["sh-logo h-9 w-auto", lightNav && "sh-logo--ink"]}
-            height="36"
+            class:list={["sh-logo h-8 w-auto", lightNav && "sh-logo--ink"]}
+            height="32"
             decoding="async"
           />
         ) : (
@@ -124,4 +127,5 @@ function ctaLinkProps(cta: { href: string; external?: boolean }) {
       </a>
     )}
   </div>
+  {isSuperhumanTheme && isCvtSeasonActive && <SeasonalNotice />}
 </header>

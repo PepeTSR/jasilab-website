@@ -2,6 +2,12 @@
 import { cvtPublicAsset } from "../../lib/site";
 import { cvtApplyUrl, cvtMyCvtUrl, getCvtPrimaryCta } from "../../lib/nav";
 import { cvtPath } from "../../lib/site";
+import { activeCvtSeason } from "../../lib/cvt-season";
+import { getSeasonHeroEyebrow } from "../../lib/cvt-season-copy";
+import SeasonalHeroArt from "../cvt-season/SeasonalHeroArt.astro";
+import SeasonalStarlitArt from "../cvt-season/SeasonalStarlitArt.astro";
+
+const seasonEyebrow = getSeasonHeroEyebrow(activeCvtSeason);
 
 const primaryCta = getCvtPrimaryCta();
 const heroVisual = cvtPublicAsset("hero-puzzle-connect.png");
@@ -12,12 +18,16 @@ const stepCount = 4;
  <div class="sh-scroll__track" data-sh-scroll-track style={`--sh-steps: ${stepCount}`}>
  <div class="sh-scroll__pin" data-sh-scroll-pin>
  <div class="sh-scroll__backdrop" aria-hidden="true"></div>
+ {activeCvtSeason === "christmas" && <SeasonalHeroArt />}
+ {activeCvtSeason === "starlit" && <SeasonalStarlitArt />}
 
  <div class="sh-scroll__grid">
  <div class="sh-scroll__panels" data-sh-scroll-panels>
  <!-- Step 0: Who it's for -->
  <article class="sh-scroll__step is-active" data-sh-step="0">
- <p class="sh-hero__eyebrow">For people who provide services</p>
+ <p class:list={["sh-hero__eyebrow", seasonEyebrow && "sh-hero__eyebrow--season"]}>
+  {seasonEyebrow || "For people who provide services"}
+ </p>
  <h1 class="sh-hero__title">Get verified once. Carry your standing everywhere.</h1>
  <p class="sh-hero__lead">
  CVT helps people who provide services prove who they are and build portable standing - a trust layer, not another marketplace app.

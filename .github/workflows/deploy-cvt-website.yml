@@ -48,6 +48,10 @@ jobs:
           fi
 
       - name: Build CVT site
+        env:
+          PUBLIC_POSTHOG_KEY: ${{ secrets.PUBLIC_POSTHOG_KEY }}
+          PUBLIC_POSTHOG_HOST: ${{ secrets.PUBLIC_POSTHOG_HOST }}
+          PUBLIC_CVT_SEASON: ${{ vars.PUBLIC_CVT_SEASON }}
         run: node scripts/build-cvt.mjs ${{ steps.theme.outputs.value }}
 
       - name: Verify CVT worker assets

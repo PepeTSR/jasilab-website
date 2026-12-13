@@ -15,8 +15,20 @@ Shared copy lives in `src/lib/cvt-home-content.ts` — update once, all themes s
 ```bash
 npm run dev:cvt              # default — http://localhost:4322/cvt/
 npm run dev:cvt:superhuman     # http://localhost:4324/cvt/
+npm run dev:cvt:superhuman:christmas   # seasonal concept — http://localhost:4326/cvt/
 npm run dev:cvt:tesla          # http://localhost:4325/cvt/
 ```
+
+### Seasonal overlay (superhuman, cvt.co.ug only)
+
+Opt-in — **`starlit`** is the recommended season for cvt.co.ug. See **`docs/CVT_SEASON_CONCEPTS.md`**. CI: optional repo variable `PUBLIC_CVT_SEASON` (`starlit` or empty).
+
+```bash
+npm run dev:cvt:superhuman:starlit      # http://localhost:4327/cvt/
+npm run dev:cvt:superhuman:christmas    # http://localhost:4326/cvt/
+```
+
+Graphics notes: `docs/CVT_SEASON_GRAPHICS.md`.
 
 ## Build
 

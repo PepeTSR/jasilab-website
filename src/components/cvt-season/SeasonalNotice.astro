@@ -1,0 +1,28 @@
+---
+import { activeCvtSeason } from "../../lib/cvt-season";
+import { getSeasonNotice } from "../../lib/cvt-season-copy";
+import { cvtWhatsAppUrl } from "../../lib/nav";
+import SeasonalNoticeIcons from "./SeasonalNoticeIcons.astro";
+
+const notice = getSeasonNotice(activeCvtSeason);
+---
+
+{
+  notice && (
+    <div class="cvt-season-notice" role="status">
+      <div class="cvt-season-notice__inner">
+        {activeCvtSeason === "christmas" && <SeasonalNoticeIcons />}
+        <span class="cvt-season-notice__kicker">{notice.kicker}</span>
+        <span class="cvt-season-notice__body">{notice.body}</span>
+        <a
+          class="cvt-season-notice__cta"
+          href={cvtWhatsAppUrl}
+          target="_blank"
+          rel="noopener"
+        >
+          {notice.ctaLabel} ↗
+        </a>
+      </div>
+    </div>
+  )
+}
