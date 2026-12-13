@@ -1,0 +1,214 @@
+---
+import { cvtPublicAsset } from "../../lib/site";
+import {
+  tamblaPlayUrl,
+  tamblaTermsUrl,
+  tamblaPrivacyUrl,
+  tamblaWhatsAppUrl,
+} from "../../lib/cvt-tambla";
+---
+
+<section class="story" id="story" data-step="0" aria-label="How Tambla works">
+  <div class="story-bg" aria-hidden="true">
+    <div class="s-mapwrap"><svg class="s-map" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+  <defs>
+    <pattern id="blocks" width="90" height="70" patternUnits="userSpaceOnUse" patternTransform="rotate(-8)">
+      <rect width="90" height="70" fill="none"/><rect x="8" y="8" width="70" height="50" rx="6" fill="rgba(255,255,255,.028)"/>
+    </pattern>
+    <radialGradient id="vig" cx="50%" cy="50%" r="70%"><stop offset="55%" stop-color="rgba(14,12,31,0)"/><stop offset="100%" stop-color="rgba(14,12,31,.75)"/></radialGradient>
+  </defs>
+  <rect width="1600" height="1000" fill="#12102a"/>
+  <rect width="1600" height="1000" fill="url(#blocks)"/>
+  <!-- Lake Victoria, south-east -->
+  <path d="M1180 1000 C1200 880 1300 830 1420 800 C1500 780 1560 800 1600 790 L1600 1000 Z" fill="#173a52" opacity=".85"/>
+  <path d="M1180 1000 C1200 880 1300 830 1420 800 C1500 780 1560 800 1600 790" fill="none" stroke="#2a6a8a" stroke-width="3" opacity=".5"/>
+  <!-- parks / green -->
+  <g fill="#173a2e" opacity=".55"><ellipse cx="520" cy="640" rx="90" ry="50"/><ellipse cx="1010" cy="300" rx="70" ry="44"/><ellipse cx="330" cy="250" rx="60" ry="40"/></g>
+  <!-- minor roads -->
+  <g fill="none" stroke="rgba(255,255,255,.07)" stroke-width="3" stroke-linecap="round">
+    <path d="M0 180 C300 220 500 140 820 200 S1300 260 1600 190"/><path d="M0 420 C260 380 520 460 760 420 S1200 360 1600 440"/>
+    <path d="M0 700 C300 660 560 740 840 700 S1300 640 1600 720"/><path d="M180 0 C200 300 140 600 220 1000"/><path d="M470 0 C450 260 520 520 470 1000"/>
+    <path d="M760 0 C800 300 720 640 780 1000"/><path d="M1060 0 C1020 280 1100 560 1040 1000"/><path d="M1340 0 C1380 260 1300 520 1360 820"/>
+    <path d="M0 880 C300 860 600 920 900 880"/>
+  </g>
+  <!-- main roads -->
+  <g fill="none" stroke="rgba(255,255,255,.15)" stroke-width="9" stroke-linecap="round">
+    <path d="M800 520 C640 470 480 420 300 330 S120 220 0 180"/><path d="M800 520 C900 420 980 300 1080 180 S1200 60 1280 0"/>
+    <path d="M800 520 C900 560 1040 600 1180 640 S1400 700 1600 690"/><path d="M800 520 C760 640 700 760 640 860 S560 960 540 1000"/>
+    <path d="M800 520 C680 560 520 600 380 640 S160 700 0 720"/><path d="M800 520 C820 400 840 260 830 120 L826 0"/>
+  </g>
+  <g fill="none" stroke="#FF5C2D" stroke-width="3" stroke-linecap="round" opacity=".35" stroke-dasharray="2 14">
+    <path d="M800 520 C640 470 480 420 300 330 S120 220 0 180"/><path d="M800 520 C900 560 1040 600 1180 640 S1400 700 1600 690"/><path d="M800 520 C760 640 700 760 640 860 S560 960 540 1000"/>
+  </g>
+  <!-- area labels -->
+  <g font-family="Inter, sans-serif" font-size="19" font-weight="600" fill="rgba(255,255,255,.34)" letter-spacing="2">
+    <text x="812" y="560">CENTRAL</text><text x="262" y="300">KASUBI</text><text x="1090" y="160">NTINDA</text>
+    <text x="1190" y="620">NAKAWA</text><text x="600" y="880">KIBULI</text><text x="330" y="670">MENGO</text><text x="1300" y="880" fill="rgba(140,200,230,.45)">LAKE VICTORIA</text>
+  </g>
+  <!-- rider dots -->
+  <g class="riders" fill="#FF5C2D">
+    <circle cx="720" cy="470" r="6"/><circle cx="860" cy="560" r="6"/><circle cx="600" cy="450" r="6"/><circle cx="930" cy="450" r="6"/><circle cx="540" cy="560" r="6"/>
+    <circle cx="760" cy="640" r="6"/><circle cx="900" cy="640" r="6"/><circle cx="420" cy="400" r="6"/><circle cx="1010" cy="560" r="6"/><circle cx="660" cy="760" r="6"/>
+    <circle cx="1120" cy="620" r="6"/><circle cx="1080" cy="300" r="6"/><circle cx="360" cy="640" r="6"/><circle cx="1240" cy="660" r="6"/><circle cx="480" cy="300" r="6"/>
+  </g>
+  <!-- group areas: association / stage / sacco -->
+  <g class="groups" font-family="Inter, sans-serif" font-weight="700" font-size="18">
+    <circle cx="470" cy="360" r="120" fill="rgba(255,92,45,.08)" stroke="#FF5C2D" stroke-width="2.5" stroke-dasharray="8 8"/>
+    <circle cx="1060" cy="380" r="120" fill="rgba(255,92,45,.08)" stroke="#FF5C2D" stroke-width="2.5" stroke-dasharray="8 8"/>
+    <circle cx="700" cy="800" r="120" fill="rgba(255,92,45,.08)" stroke="#FF5C2D" stroke-width="2.5" stroke-dasharray="8 8"/>
+    <g><rect x="392" y="262" width="156" height="32" rx="8" fill="#fff"/><text x="470" y="284" text-anchor="middle" fill="#1A0A00">Boda association</text></g>
+    <g><rect x="1024" y="282" width="72" height="32" rx="8" fill="#fff"/><text x="1060" y="304" text-anchor="middle" fill="#1A0A00">Stage</text></g>
+    <g><rect x="660" y="700" width="80" height="32" rx="8" fill="#fff"/><text x="700" y="722" text-anchor="middle" fill="#1A0A00">SACCO</text></g>
+    <g fill="#fff" stroke="#FF5C2D" stroke-width="3"><circle cx="440" cy="380" r="8"/><circle cx="500" cy="400" r="8"/><circle cx="470" cy="340" r="8"/><circle cx="1030" cy="400" r="8"/><circle cx="1090" cy="420" r="8"/><circle cx="1060" cy="360" r="8"/><circle cx="670" cy="820" r="8"/><circle cx="730" cy="840" r="8"/><circle cx="700" cy="780" r="8"/></g>
+  </g>
+  <!-- passenger route -->
+  <g class="route">
+    <path d="M1180 640 C1080 600 980 560 880 520" fill="none" stroke="#25d366" stroke-width="6" stroke-linecap="round" stroke-dasharray="14 12"/>
+    <g transform="translate(1180 640)"><circle r="16" fill="#25d366" stroke="#fff" stroke-width="4"/></g>
+    <g transform="translate(880 520)"><circle r="16" fill="#FF5C2D" stroke="#fff" stroke-width="4"/></g>
+  </g>
+  <!-- SOS -->
+  <g class="sosnet">
+    <g stroke="rgba(255,255,255,.4)" stroke-dasharray="5 7" stroke-width="2.5"><line x1="800" y1="520" x2="560" y2="330"/><line x1="800" y1="520" x2="1050" y2="360"/><line x1="800" y1="520" x2="960" y2="760"/></g>
+    <g class="sos-rings" fill="none" stroke="#FF5C2D" stroke-width="3"><circle cx="800" cy="520" r="230"/><circle cx="800" cy="520" r="230"/><circle cx="800" cy="520" r="230"/></g>
+    <g transform="translate(800 520)"><circle r="34" fill="#c62828" stroke="#fff" stroke-width="5"/><text y="7" text-anchor="middle" font-family="Inter, sans-serif" font-weight="800" font-size="20" fill="#fff">SOS</text></g>
+    <g font-family="Inter, sans-serif" font-weight="700" font-size="17">
+      <circle cx="560" cy="330" r="13" fill="#fff" stroke="#FF5C2D" stroke-width="4"/><rect x="486" y="282" width="148" height="32" rx="8" fill="#fff"/><text x="560" y="304" text-anchor="middle" fill="#1A0A00">SOS contact 1</text>
+      <circle cx="1050" cy="360" r="13" fill="#fff" stroke="#FF5C2D" stroke-width="4"/><rect x="976" y="312" width="148" height="32" rx="8" fill="#fff"/><text x="1050" y="334" text-anchor="middle" fill="#1A0A00">SOS contact 2</text>
+      <circle cx="960" cy="760" r="13" fill="#fff" stroke="#FF5C2D" stroke-width="4"/><rect x="886" y="782" width="148" height="32" rx="8" fill="#fff"/><text x="960" y="804" text-anchor="middle" fill="#1A0A00">SOS contact 3</text>
+    </g>
+  </g>
+  <rect width="1600" height="1000" fill="url(#vig)"/>
+</svg></div>
+    <div class="s-scenes">
+      <div class="s-scene" data-scene="0">
+        <div class="s-phone p-main"><img src={cvtPublicAsset("tambla/screens/sos.jpg")} alt="" /></div>
+        <span class="s-tag tg1">SOS alerts your group</span><span class="s-tag tg2">Pause or restore a rider</span><span class="s-tag tg3">Manage your riders</span>
+      </div>
+      <div class="s-scene" data-scene="1">
+        <div class="s-phone p-back"><img src={cvtPublicAsset("tambla/screens/hail-offer.jpg")} alt="" /></div>
+        <div class="s-phone p-main"><img src={cvtPublicAsset("tambla/screens/rider-home.jpg")} alt="" /></div>
+        <span class="s-tag tg2">Hail requests from WhatsApp</span>
+      </div>
+      <div class="s-scene" data-scene="2">
+        <div class="s-phone p-left"><img src={cvtPublicAsset("tambla/screens/members.jpg")} alt="" /></div>
+        <div class="s-phone p-main"><img src={cvtPublicAsset("tambla/screens/pause.jpg")} alt="" /></div>
+        <div class="s-phone p-right"><img src={cvtPublicAsset("tambla/screens/invite.jpg")} alt="" /></div>
+      </div>
+      <div class="s-scene" data-scene="3">
+        <div class="s-chat"><span class="s-tag pt1">Passenger</span><span class="s-tag pt2">Verified rider</span><div class="chat">
+          <div class="chat-top"><span class="av">T</span><div><b>CVT</b><span>WhatsApp · illustration</span></div></div>
+          <div class="chat-body"><span class="chat-note">Illustration · demo conversation</span>
+            <div class="msg out">boda<small>09:14</small></div>
+            <div class="msg in">Thanks. Where are you, and where are you going?<small>09:14</small></div>
+            <div class="msg out">Nakawa Market, going to Ntinda<small>09:14</small></div>
+            <div class="msg in">A verified rider has accepted your request.<small>09:15</small></div></div>
+        </div></div>
+      </div>
+      <div class="s-scene" data-scene="4">
+        <div class="s-alert alert"><div class="top"><span class="av">T</span>Tambla SOS · WhatsApp</div><h4>🚨 SOS alert</h4><p><b>Demo Rider 2</b> needs help.</p><p>Stage: Demo Stage Kampala</p><p>Location: Demo Road, Kampala</p><p><u>▶ Navigate</u></p><span class="sim">Simulated screen · demo data</span></div>
+      </div>
+      <div class="s-scene" data-scene="5">
+        <div class="s-phone p-back"><img src={cvtPublicAsset("tambla/screens/id-upload.jpg")} alt="" /></div>
+        <div class="s-phone p-main"><img src={cvtPublicAsset("tambla/screens/under-review.jpg")} alt="" /></div>
+        <span class="s-shield"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6l8-3z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg>Verified by CVT</span>
+      </div>
+      <div class="s-scene" data-scene="6">
+        <div class="s-app"><img src={cvtPublicAsset("tambla/tambla-icon.png")} alt="" /><b>Tambla</b><span>Available on Android</span><img class="s-badge" src={cvtPublicAsset("tambla/google-play-badge.png")} alt="" /></div>
+      </div>
+    </div>
+    <p class="s-cap"><span class="s-cap-step">01 / 07</span><span class="s-cap-name">What Tambla is</span><span class="s-cap-demo">Illustration · demo data</span></p>
+    <div class="s-dots"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  </div>
+
+  <div class="story-steps">
+    <article class="story-step" id="what" data-step="0"><div class="story-card">
+      <p class="s-num">01 · What Tambla is</p>
+      <h2>More than a <span class="hl">ride-hailing app.</span></h2>
+      <p>Tambla is also a management and safety platform that lets boda associations, stages and SACCOs manage their riders.</p>
+      <ul class="s-list"><li><b>Hail a rider.</b> Passengers send “boda” on WhatsApp and a CVT-verified rider can pick up the request.</li><li><b>Manage your riders.</b> Groups can invite riders, see their members, and pause or restore a rider.</li><li><b>Keep riders safe.</b> A rider holds SOS and their own group’s saved contacts are alerted.</li></ul>
+    </div></article>
+
+    <article class="story-step" id="riders" data-step="1"><div class="story-card">
+      <p class="s-num">02 · For riders</p>
+      <h2>Verified once. <span class="hl">Protected</span> every day.</h2>
+      <ol class="s-ol"><li><b>Get verified by CVT.</b> Register with your details and the front and back of your National ID.</li><li><b>Accept your group’s request.</b> Your chairman sends a request in the app. You choose to accept.</li><li><b>Go on duty.</b> Switch on when you’re ready for hail requests.</li><li><b>Hold SOS if you need help.</b> Your group’s saved SOS contacts are alerted.</li></ol>
+    </div></article>
+
+    <article class="story-step" id="groups" data-step="2"><div class="story-card">
+      <p class="s-num">03 · For group leaders</p>
+      <h2>Your group. Your riders. <span class="hl">Your call.</span></h2>
+      <p>Boda associations, stages and SACCOs all use the same tools.</p>
+      <div class="chips"><span class="gchip">Boda association</span><span class="gchip">Stage</span><span class="gchip">SACCO</span></div>
+      <ul class="s-list"><li><b>Invite riders</b> by phone number or plate. The rider accepts in the app.</li><li><b>See your members.</b> Search by name, plate or phone, and see who is active or paused.</li><li><b>Pause or restore</b> a rider, with a reason.</li><li><b>Choose SOS contacts</b> who are alerted when one of your riders presses SOS.</li></ul>
+    </div></article>
+
+    <article class="story-step" id="passengers" data-step="3"><div class="story-card">
+      <p class="s-num">04 · For passengers</p>
+      <h2>Just send <span class="hl">“boda”</span> on WhatsApp.</h2>
+      <p>No app to download. Just send <b>boda</b> on WhatsApp. You pay your rider the fare as usual. Use of the service is subject to <a href={tamblaTermsUrl} target="_blank" rel="noopener">Tambla’s terms</a>.</p>
+      <ol class="s-ol"><li><b>Send “boda”</b> to CVT’s official number, <a class="wa-num" href={tamblaWhatsAppUrl} target="_blank" rel="noopener">+256 795 990 923</a>, then say where you are and where you’re going.</li><li><b>A verified rider is asked.</b></li><li><b>The rider accepts</b> and you get a confirmation on WhatsApp.</li></ol>
+      <div class="wa-card s-wa">
+        <img class="wa-qr" src={cvtPublicAsset("tambla/whatsapp-boda-qr.png")} alt="QR code that opens WhatsApp chat with CVT, with the word boda ready to send" />
+        <b>Scan to send “boda”</b>
+        <a class="wa-number" href={tamblaWhatsAppUrl} target="_blank" rel="noopener">+256 795 990 923</a>
+        <span class="wa-sub">CVT’s official WhatsApp number</span>
+        <a class="wa-btn" href={tamblaWhatsAppUrl} target="_blank" rel="noopener">Open WhatsApp and send “boda”</a>
+      </div>
+    </div></article>
+
+    <article class="story-step" id="safety" data-step="4"><div class="story-card">
+      <p class="s-num">05 · Safety and SOS</p>
+      <h2>One hold of the button. <span class="hl">Your group knows.</span></h2>
+      <ul class="s-list"><li><b>Hold SOS for 3 seconds</b> – no taps to get wrong in a hurry.</li><li><b>The rider’s own group is alerted</b> – the SOS contacts the group has saved, such as the chairman or secretary.</li><li><b>A Navigate link</b> takes them straight to where the rider is.</li><li><b>Riders only.</b> SOS is a rider feature; passengers use WhatsApp.</li></ul>
+      <p class="s-warn"><b>Tambla does not call the police.</b> In an emergency, call the police on <b>999</b>.</p>
+    </div></article>
+
+    <article class="story-step" id="verified" data-step="5"><div class="story-card">
+      <p class="s-num">06 · Verified first</p>
+      <h2>CVT verifies the rider. <span class="hl">Then the group invites.</span></h2>
+      <ol class="s-ol"><li><b>CVT verifies the rider.</b> The rider registers in the app, adds their details and National ID photos, and CVT reviews them.</li><li><b>The group sends a request.</b> The chairman of an association, stage or SACCO sends a request in the app.</li><li><b>The rider accepts.</b></li></ol>
+      <p class="callout"><b>CVT verifies riders. Group leaders never do.</b> Leaders invite people CVT has already verified.</p>
+    </div></article>
+
+    <article class="story-step" id="get-app" data-step="6"><div class="story-card">
+      <p class="s-num">07 · Get the app</p>
+      <div class="app-id"><img src={cvtPublicAsset("tambla/tambla-icon.png")} alt="Tambla app icon" /><div><b>Tambla</b><span>From Connected Verification Digital Uganda Ltd (CVT)</span></div></div>
+      <h2>Get Tambla on <span class="hl">Google Play.</span></h2>
+      <p><span class="android-chip dark" style="margin-left:0">Available on Android</span> For riders and group leaders. Passengers don’t need the app: they send “boda” on WhatsApp.</p>
+      <div class="s-get">
+        <a class="badge-link big" href={tamblaPlayUrl} target="_blank" rel="noopener" aria-label="Get Tambla on Google Play"><img src={cvtPublicAsset("tambla/google-play-badge.png")} alt="Get it on Google Play" height="56" /></a>
+        <div class="qr-card"><img src={cvtPublicAsset("tambla/tambla-play-qr.png")} alt="QR code that opens Tambla on Google Play" /><b>Scan to open Google Play</b></div>
+        <div class="qr-card wa"><img class="wa-qr" src={cvtPublicAsset("tambla/whatsapp-boda-qr.png")} alt="QR code that opens WhatsApp chat with CVT, with the word boda ready to send" /><b>Passengers: send “boda”</b><a class="wa-number" href={tamblaWhatsAppUrl} target="_blank" rel="noopener">+256 795 990 923</a><a class="wa-btn" href={tamblaWhatsAppUrl} target="_blank" rel="noopener">Open WhatsApp</a></div>
+      </div>
+      <p class="s-legal">By using Tambla you agree to the <a href={tamblaTermsUrl} target="_blank" rel="noopener">Tambla Terms</a> and <a href={tamblaPrivacyUrl} target="_blank" rel="noopener">Privacy Notice</a>.</p>
+    </div></article>
+  </div>
+</section>
+
+<script>
+(function(){
+  var story=document.querySelector('.story'); if(!story) return;
+  var steps=[].slice.call(story.querySelectorAll('.story-step'));
+  var names=['What Tambla is','For riders','For group leaders','For passengers','Safety and SOS','Verified first','Get the app'];
+  var capStep=story.querySelector('.s-cap-step'), capName=story.querySelector('.s-cap-name');
+  function setActive(i){
+    story.setAttribute('data-step', String(i));
+    steps.forEach(function(s,k){ s.classList.toggle('is-active', k===i); });
+    if(capStep) capStep.textContent=(i<9?'0':'')+(i+1)+' / 07';
+    if(capName) capName.textContent=names[i];
+  }
+  setActive(0);
+  // Keep --hdr in sync with the real header height (it wraps on small screens). Only writes a CSS variable.
+  var hdr=document.querySelector('.nav-bar');
+  function syncHdr(){ if(hdr) story.style.setProperty('--hdr', Math.round(hdr.getBoundingClientRect().height)+'px'); }
+  syncHdr(); addEventListener('resize', syncHdr); addEventListener('load', syncHdr);
+  // Active step = the card crossing the middle band of the viewport. Observer only; no scroll hijacking.
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(entries){
+      entries.forEach(function(e){ if(e.isIntersecting){ setActive(steps.indexOf(e.target)); } });
+    },{rootMargin:'-45% 0px -45% 0px',threshold:0});
+    steps.forEach(function(s){ io.observe(s); });
+  }
+})();
+</script>

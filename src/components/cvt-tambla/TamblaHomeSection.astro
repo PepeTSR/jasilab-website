@@ -1,0 +1,115 @@
+---
+import "../../styles/cvt-tambla.css";
+import TamblaIconSprite from "./TamblaIconSprite.astro";
+import { cvtPath, cvtPublicAsset } from "../../lib/site";
+import { tamblaPlayUrl } from "../../lib/cvt-tambla";
+---
+
+<div class="tp">
+  <TamblaIconSprite />
+  <section class="home-t" id="tambla" aria-labelledby="tambla-h">
+    <div class="wrap">
+      <div class="grid-wrap">
+        <div class="left reveal">
+          <p class="eyebrow">Tambla · from CVT</p>
+          <h2 class="display" id="tambla-h">
+            Run your riders. <span class="hl">Keep them safe.</span>
+          </h2>
+          <p class="lead">
+            Tambla is more than a ride-hailing app. It also lets boda associations, stages and SACCOs manage
+            their riders and keep them safe.
+          </p>
+          <div class="row-cta">
+            <a
+              class="badge-link"
+              href={tamblaPlayUrl}
+              target="_blank"
+              rel="noopener"
+              aria-label="Get Tambla on Google Play"
+            >
+              <img
+                src={cvtPublicAsset("tambla/google-play-badge.png")}
+                alt="Get it on Google Play"
+                height="56"
+              />
+            </a>
+            <a class="btn-outline" href={cvtPath("tambla")}>Learn more about Tambla →</a>
+          </div>
+          <p class="avail-line">
+            <span class="android-chip dark" style="margin-left:0">Available on Android</span>
+          </p>
+        </div>
+        <div class="grid g2">
+          <article class="card reveal" style="transition-delay:0ms">
+            <span class="ico"
+              ><svg aria-hidden="true"><use href="#i-shield"></use></svg></span
+            >
+            <h3>More than a ride-hailing app</h3>
+            <p>
+              Tambla also lets boda associations, stages and SACCOs manage their riders, and keeps them organised
+              and protected.
+            </p>
+          </article>
+          <article class="card reveal" style="transition-delay:60ms">
+            <span class="ico"
+              ><svg aria-hidden="true"><use href="#i-percent"></use></svg></span
+            >
+            <h3>Zero commission</h3>
+            <p>Riders keep every shilling of the fare. Tambla takes no cut.</p>
+          </article>
+          <article class="card reveal" style="transition-delay:120ms">
+            <span class="ico"
+              ><svg aria-hidden="true"><use href="#i-bell"></use></svg></span
+            >
+            <h3>SOS goes to your own group</h3>
+            <p>Hold SOS and your group’s saved contacts get an alert with a Navigate link.</p>
+          </article>
+          <article class="card reveal" style="transition-delay:180ms">
+            <span class="ico"
+              ><svg aria-hidden="true"><use href="#i-id"></use></svg></span
+            >
+            <h3>Verified first</h3>
+            <p>CVT checks every rider. Then the group chairman sends a request in the app and the rider accepts.</p>
+          </article>
+          <article class="card reveal" style="transition-delay:240ms">
+            <span class="ico"
+              ><svg aria-hidden="true"><use href="#i-users"></use></svg></span
+            >
+            <h3>Leaders stay in control</h3>
+            <p>Associations, stages and SACCOs can see their members, and pause or restore a rider.</p>
+          </article>
+          <article class="card reveal" style="transition-delay:300ms">
+            <span class="ico"
+              ><svg aria-hidden="true"><use href="#i-chat"></use></svg></span
+            >
+            <h3>Passengers just use WhatsApp</h3>
+            <p>Passengers send “boda” on WhatsApp to CVT’s official number. No app to download.</p>
+          </article>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<script>
+  (function () {
+    var root = document.documentElement;
+    var reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reduce || !("IntersectionObserver" in window)) return;
+    root.classList.add("rv");
+    var io = new IntersectionObserver(
+      function (es) {
+        es.forEach(function (e) {
+          if (e.isIntersecting) {
+            e.target.classList.add("in");
+            io.unobserve(e.target);
+          }
+        });
+      },
+      { threshold: 0.12 },
+    );
+    document.querySelectorAll(".tp .reveal").forEach(function (n) {
+      io.observe(n);
+    });
+  })();
+</script>

@@ -46,8 +46,9 @@ export function getCvtNav(pathname = ""): CvtNavItem[] {
  ];
  if (isProductTheme) {
  items.push({ href: cvtPath("vision"), label: "Vision" });
- items.push({ href: cvtPath("platform"), label: "Platform" });
- items.push({ href: cvtPath("guides"), label: "Guides" });
+  items.push({ href: cvtPath("platform"), label: "Platform" });
+  items.push({ href: cvtPath("tambla"), label: "Tambla" });
+  items.push({ href: cvtPath("guides"), label: "Guides" });
  } else {
  items.push({ href: cvtPath("vision"), label: "Vision" });
  }
