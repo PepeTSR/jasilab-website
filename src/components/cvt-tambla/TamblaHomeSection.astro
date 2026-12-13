@@ -11,7 +11,18 @@ import { tamblaPlayUrl } from "../../lib/cvt-tambla";
     <div class="wrap">
       <div class="grid-wrap">
         <div class="left reveal">
-          <p class="eyebrow">Tambla · from CVT</p>
+          <a class="home-t-brand-link" href={cvtPath("tambla")} aria-label="Open the Tambla page">
+            <img
+              src={cvtPublicAsset("tambla/tambla-icon.png")}
+              alt=""
+              width="52"
+              height="52"
+              decoding="async"
+              class="home-t-brand-link__icon"
+            />
+            <span class="home-t-brand-link__name">Tambla</span>
+          </a>
+          <p class="eyebrow home-t-eyebrow">from CVT</p>
           <h2 class="display" id="tambla-h">
             Run your riders. <span class="hl">Keep them safe.</span>
           </h2>
