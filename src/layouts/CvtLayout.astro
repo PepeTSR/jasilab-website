@@ -67,7 +67,7 @@ const onPartners = isPartnersPath(current);
     <main class:list={["flex-1", isCvtRootSite && !isTeslaTheme && "pb-20 sm:pb-0"]}>
       <slot />
       {isSuperhumanTheme && !isHome && (
-        <ShTealCta showWhatsAppBeside={onPartners} />
+        <ShTealCta whatsappQrInline={onPartners} />
       )}
       {isTeslaTheme && !isHome && (
         closingCta === "enterprise" ? (
