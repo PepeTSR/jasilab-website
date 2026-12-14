@@ -1,0 +1,150 @@
+---
+import { cvtPublicAsset } from "../../lib/site";
+import TamblaStoryMapSvg from "./TamblaStoryMapSvg.astro";
+
+interface Props {
+  step: number;
+  capStep: string;
+  capName: string;
+}
+const { step, capStep, capName } = Astro.props;
+---
+
+<div class="story-stack-visual" data-step={step} aria-hidden="true">
+  <div class="s-mapwrap"><TamblaStoryMapSvg uid={`m${step}`} /></div>
+  <div class="s-scenes story-stack-scenes">
+    {
+      step === 0 && (
+        <div class="s-scene story-stack-scene">
+          <div class="s-phone p-main">
+            <img src={cvtPublicAsset("tambla/screens/sos.jpg")} alt="" />
+          </div>
+          <span class="s-tag tg1">SOS alerts your group</span>
+          <span class="s-tag tg2">Pause or restore a rider</span>
+          <span class="s-tag tg3">Manage your riders</span>
+        </div>
+      )
+    }
+    {
+      step === 1 && (
+        <div class="s-scene story-stack-scene">
+          <div class="s-phone p-back">
+            <img src={cvtPublicAsset("tambla/screens/hail-offer.jpg")} alt="" />
+          </div>
+          <div class="s-phone p-main">
+            <img src={cvtPublicAsset("tambla/screens/rider-home.jpg")} alt="" />
+          </div>
+          <span class="s-tag tg2 s-tag--hail">Hail requests from WhatsApp</span>
+        </div>
+      )
+    }
+    {
+      step === 2 && (
+        <div class="s-scene story-stack-scene">
+          <div class="s-phone p-left">
+            <img src={cvtPublicAsset("tambla/screens/members.jpg")} alt="" />
+          </div>
+          <div class="s-phone p-main">
+            <img src={cvtPublicAsset("tambla/screens/pause.jpg")} alt="" />
+          </div>
+          <div class="s-phone p-right">
+            <img src={cvtPublicAsset("tambla/screens/invite.jpg")} alt="" />
+          </div>
+        </div>
+      )
+    }
+    {
+      step === 3 && (
+        <div class="s-scene story-stack-scene">
+          <div class="s-chat">
+            <span class="s-tag pt1">Passenger</span>
+            <span class="s-tag pt2">Verified rider</span>
+            <div class="chat">
+              <div class="chat-top">
+                <span class="av">T</span>
+                <div>
+                  <b>CVT</b>
+                  <span>WhatsApp · illustration</span>
+                </div>
+              </div>
+              <div class="chat-body">
+                <span class="chat-note">Illustration · demo conversation</span>
+                <div class="msg out">
+                  boda<small>09:14</small>
+                </div>
+                <div class="msg in">
+                  Thanks. Where are you, and where are you going?<small>09:14</small>
+                </div>
+                <div class="msg out">
+                  Nakawa Market, going to Ntinda<small>09:14</small>
+                </div>
+                <div class="msg in">
+                  A verified rider has accepted your request.<small>09:15</small>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      )
+    }
+    {
+      step === 4 && (
+        <div class="s-scene story-stack-scene">
+          <div class="s-alert alert">
+            <div class="top">
+              <span class="av">T</span>Tambla SOS · WhatsApp
+            </div>
+            <h4>🚨 SOS alert</h4>
+            <p>
+              <b>Demo Rider 2</b> needs help.
+            </p>
+            <p>Stage: Demo Stage Kampala</p>
+            <p>Location: Demo Road, Kampala</p>
+            <p>
+              <u>▶ Navigate</u>
+            </p>
+            <span class="sim">Simulated screen · demo data</span>
+          </div>
+        </div>
+      )
+    }
+    {
+      step === 5 && (
+        <div class="s-scene story-stack-scene">
+          <div class="s-phone p-back">
+            <img src={cvtPublicAsset("tambla/screens/id-upload.jpg")} alt="" />
+          </div>
+          <div class="s-phone p-main">
+            <img src={cvtPublicAsset("tambla/screens/under-review.jpg")} alt="" />
+          </div>
+          <span class="s-shield"
+            ><svg viewBox="0 0 24 24" aria-hidden="true"
+              ><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6l8-3z"></path><path d="M8.5 12l2.5 2.5 4.5-5"
+              ></path></svg
+            >Verified by CVT</span
+          >
+        </div>
+      )
+    }
+    {
+      step === 6 && (
+        <div class="s-scene story-stack-scene">
+          <div class="s-app">
+            <img src={cvtPublicAsset("tambla/tambla-icon.png")} alt="" /><b>Tambla</b><span
+              >Available on Android</span
+            ><img
+              class="s-badge"
+              src={cvtPublicAsset("tambla/google-play-badge.png")}
+              alt=""
+            />
+          </div>
+        </div>
+      )
+    }
+  </div>
+  <p class="s-cap story-stack-cap">
+    <span class="s-cap-step">{capStep}</span><span class="s-cap-name">{capName}</span><span
+      class="s-cap-demo">Illustration · demo data</span
+    >
+  </p>
+</div>

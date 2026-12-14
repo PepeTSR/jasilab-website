@@ -868,6 +868,16 @@ html.sh-dark-mode .theme-superhuman.sh-past-hero .sh-logo {
 }
 
 @media (max-width: 639px) {
+ .theme-superhuman .nav-bar--light {
+  background: #ffffff;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+ }
+
+ html.sh-dark-mode .theme-superhuman .nav-bar--light {
+  background: var(--color-primary);
+ }
+
  .sh-header-bar {
  grid-template-columns: 1fr auto;
  grid-template-areas:
