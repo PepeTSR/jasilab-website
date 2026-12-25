@@ -88,6 +88,10 @@ const cookiesPolicyUrl = `${cvtPublicAppUrl}/en/support/cookies`;
       return "";
     }
 
+    function secureCookieSuffix() {
+      return window.location.protocol === "https:" ? "; Secure" : "";
+    }
+
     function persistPreference(value) {
       try {
         window.localStorage.setItem(STORAGE_KEY, value);
@@ -100,7 +104,8 @@ const cookiesPolicyUrl = `${cvtPublicAppUrl}/en/support/cookies`;
         cookieDomain() +
         "; max-age=" +
         maxAge +
-        "; SameSite=Lax";
+        "; SameSite=Lax" +
+        secureCookieSuffix();
     }
 
     function startPostHog() {
